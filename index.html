@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronos – Stopwatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="app-logo">⬡</div>
+    <h1>Chronos</h1>
+    <p>Precision Stopwatch</p>
+  </header>
+
+  <div class="watch-container">
+    <div class="display-card">
+
+      <!-- Ring Timer -->
+      <div class="ring-wrapper">
+        <svg class="ring-svg" viewBox="0 0 250 250">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f5d4" />
+              <stop offset="100%" stop-color="#f72585" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="125" cy="125" r="117" />
+          <circle class="ring-progress" id="ringProgress" cx="125" cy="125" r="117" />
+        </svg>
+        <div class="time-display">
+          <div class="time-main" id="mainTime">00:00</div>
+          <div class="time-ms" id="msTime">.000</div>
+          <div class="running-label" id="statusLabel">READY</div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="controls">
+        <button class="btn btn-start" id="btnStart">START</button>
+        <button class="btn btn-lap" id="btnLap" disabled>LAP</button>
+        <button class="btn btn-reset" id="btnReset">RESET</button>
+      </div>
+
+      <!-- Laps -->
+      <div class="laps-section" id="lapsSection">
+        <div id="emptyMsg" class="empty-laps">⏱ No laps recorded yet</div>
+        <div class="laps-header" id="lapsHeader" style="display:none;">
+          <span>LAP</span><span>TIME</span><span>STATUS</span>
+        </div>
+        <div id="lapsList"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
